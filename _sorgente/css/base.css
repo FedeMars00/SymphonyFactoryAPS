@@ -334,6 +334,8 @@ html.menu-open .site-header { background: var(--wine); color: var(--cream); box-
   transition: transform .7s var(--ease), box-shadow .5s;
 }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
+/* ritratto in studio: il viso è in alto, il ritaglio orizzontale non deve tagliarlo */
+.ph img[src*="studio-produzione"] { object-position: 50% 0; }
 .ph--tape::before {
   content: ""; position: absolute; z-index: 2; left: 50%; top: -12px; width: 88px; height: 26px; translate: -50% 0; rotate: -4deg;
   /* nastro di carta: beige semitrasparente, leggera ombra e bordi strappati */

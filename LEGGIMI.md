@@ -63,7 +63,7 @@ Il sito segue il piano di comunicazione e riposizionamento 2026/27 e la brand id
 
 ## Da verificare con l'associazione
 
-- **Foto**: le foto vengono dal PDF del piano di comunicazione. Molte sembrano immagini di moodboard o di riferimento: vanno sostituite con foto di eventi e attività dell'associazione (o verificati i diritti) prima della pubblicazione definitiva. Le grafiche di Symphony Park e Contest Musicare 2024 riportano ancora il vecchio logo.
+- **Foto**: le foto vengono dall'archivio dell'associazione (dicembre 2026). Restano dal materiale precedente solo le grafiche di Symphony Park e Contest Musicare 2024, che riportano ancora il vecchio logo. Le foto di Sound in Circle sono di Stefania Gadotti (credito già impresso sulle immagini).
 
 - **CAP della sede legale**: è indicato 40134 (via Paride Pasquali, Bologna). Va confermato.
 - **Codice fiscale dell'associazione**: va aggiunto nel footer (`_sorgente/partials/footer.html`) e nei dati strutturati.

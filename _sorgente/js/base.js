@@ -148,7 +148,7 @@
       if (!form.reportValidity()) return;
       const data = new FormData(form);
       const topic = data.get('argomento');
-      const to = topic === 'Eventi e collaborazioni' ? 'maurizia@symphonyfactory.it' : 'info@symphonyfactory.it';
+      const to = 'info@symphonyfactory.it';
       const subject = `${topic}: richiesta dal sito`;
       const body = `${data.get('messaggio')}\n\n${data.get('nome')}${data.get('email') ? `\n${data.get('email')}` : ''}`;
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

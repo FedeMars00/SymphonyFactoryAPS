@@ -109,7 +109,7 @@ PAGES = [
         "file": "contatti.html",
         "crumb": "Contatti",
         "title": "Contatti | Symphony Factory APS Bologna",
-        "description": "Contatta Symphony Factory APS: informazioni, partecipazione e collaborazioni a info@symphonyfactory.it, eventi e serate con Maurizia al 366 182 4404.",
+        "description": "Contatta Symphony Factory APS: informazioni, partecipazione e collaborazioni ed eventi: scrivi a info@symphonyfactory.it o sui nostri canali social.",
         "type": "ContactPage",
     },
     {
@@ -173,14 +173,6 @@ ORG = {
             "email": "info@symphonyfactory.it",
             "availableLanguage": "it",
         },
-        {
-            "@type": "ContactPoint",
-            "contactType": "Eventi e serate musicali",
-            "name": "Maurizia",
-            "telephone": "+39 366 182 4404",
-            "email": "maurizia@symphonyfactory.it",
-            "availableLanguage": "it",
-        },
     ],
     "sameAs": [
         "https://www.instagram.com/symphony_factory_aps/",
@@ -215,7 +207,7 @@ FAQ_HOME = [
     ("Siete un ente o un Comune: come possiamo collaborare?",
      "Scriveteci a info@symphonyfactory.it: vi mandiamo una presentazione dell'associazione e fissiamo un primo incontro per parlare di spazi da valorizzare e progetti culturali e sociali da costruire insieme."),
     ("Organizzate ancora eventi musicali?",
-     "Sì. La musica resta una parte fondamentale della nostra identità: Home Studio per i soci, open call, serate ed eventi. Per eventi e serate contatta Maurizia al 366 182 4404."),
+     "Sì. La musica resta una parte fondamentale della nostra identità: Home Studio per i soci, open call, serate ed eventi. Per eventi e serate scrivici a info@symphonyfactory.it."),
     ("Come posso sostenere l'associazione?",
      "Puoi partecipare come socio, dare una mano come volontario oppure fare una donazione con bonifico intestato ad Associazione Symphony Factory APS (IBAN IT37 C084 7236 7600 0000 0121 991, causale “Donazione liberale”)."),
 ]
