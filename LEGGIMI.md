@@ -35,6 +35,18 @@ python3 _sorgente/build.py
 
 Se modifichi direttamente i file in `sito/`, la prossima build li sovrascrive.
 
+## Modulo di iscrizione
+
+`/iscrizione/` sostituisce il modulo Google. È l'unica pagina che usa PHP (8.1 o superiore):
+
+- `sito/iscrizione/invia.php` controlla i dati, li registra nel foglio Google e crea la tessera PDF
+- `sito/iscrizione/_php/` contiene validazione, tessera e libreria tFPDF
+- `_sorgente/google/` contiene lo script da incollare nel foglio e le [istruzioni](_sorgente/google/ISTRUZIONI.md) per collegarlo
+
+Finché il foglio non è collegato, il modulo avvisa che le iscrizioni online non sono ancora attive.
+Questi file si modificano direttamente in `sito/`: la build rigenera solo le pagine HTML.
+Su GitHub Pages il modulo si vede ma non invia, perché lì il PHP non funziona.
+
 ## Anteprima su GitHub Pages
 
 L'anteprima è su https://fedemars00.github.io/SymphonyFactoryAPS/ (non indicizzata da Google).
@@ -48,6 +60,7 @@ Lo script genera `_anteprima/` (percorsi adattati alla sottocartella) e la caric
 
 ## Messa online
 
+- **Hostinger**: pubblica il branch `final-website`, che contiene solo il contenuto di `sito/` nella cartella principale.
 - **Hosting Apache** (Aruba, SiteGround, ecc.): carica il contenuto di `sito/`. Il file `.htaccess` gestisce HTTPS, www, la pagina 404, la cache e i redirect dai vecchi indirizzi di Google Sites.
 - **Vercel**: importa la cartella `sito/`. Il file `vercel.json` contiene gli stessi redirect.
 
@@ -65,6 +78,8 @@ Il sito segue il piano di comunicazione e riposizionamento 2026/27 e la brand id
 
 - **Foto**: le foto vengono dall'archivio dell'associazione (dicembre 2026). Restano dal materiale precedente solo le grafiche di Symphony Park e Contest Musicare 2024, che riportano ancora il vecchio logo. Le foto di Sound in Circle sono di Stefania Gadotti (credito già impresso sulle immagini).
 
+- **Iscrizione immediata**: il modulo approva subito la domanda, ma lo statuto (Titolo II, art. 1) prevede una decisione del Consiglio Direttivo. Va deciso come allineare le due cose.
+- **Informativa per l'iscrizione**: la sezione in `/privacy/#iscrizione` è una base da far confermare. La vecchia informativa indicava come titolare Yugen APS.
 - **CAP della sede legale**: è indicato 40134 (via Paride Pasquali, Bologna). Va confermato.
 - **Codice fiscale dell'associazione**: va aggiunto nel footer (`_sorgente/partials/footer.html`) e nei dati strutturati.
 - **Privacy policy**: il testo è una base. Va confermato il nome del fornitore di hosting e, se l'associazione è iscritta al RUNTS, si possono aggiungere il numero di iscrizione e le informazioni sul 5×1000.

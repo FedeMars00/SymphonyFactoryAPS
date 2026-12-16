@@ -39,7 +39,7 @@ def rebase(text):
     return text
 
 SITE = "https://www.symphonyfactory.it"
-LASTMOD = "2026-11-24"
+LASTMOD = "2026-12-16"
 
 ORG_DESC = (
     "Symphony Factory APS è un'associazione di promozione sociale di Bologna: una realtà culturale "
@@ -95,6 +95,16 @@ PAGES = [
         "type": "WebPage",
         "faq": True,
         "membership": True,
+    },
+    {
+        "path": "/iscrizione/",
+        "file": "iscrizione.html",
+        "crumb": "Iscrizione",
+        "title": "Modulo di iscrizione online | Symphony Factory APS",
+        "description": "Iscriviti online a Symphony Factory APS: compila il modulo, versa la quota di 10 € e ricevi subito la tessera digitale in PDF. Aperto dai 14 anni.",
+        "type": "WebPage",
+        "css": ["iscrizione.css"],
+        "js": ["iscrizione.js"],
     },
     {
         "path": "/sostienici/",
@@ -216,11 +226,11 @@ FAQ_SOCIO = [
     ("Chi può iscriversi?",
      "Tutte le persone fisiche che hanno compiuto 14 anni, senza alcuna distinzione, e gli enti del Terzo settore o senza scopo di lucro che condividono le finalità dell'associazione."),
     ("Quanto costa e quanto dura la tessera?",
-     "La quota associativa è di 10 € all'anno e va versata contestualmente alla compilazione del modulo di iscrizione."),
+     "La quota associativa è di 10 € all'anno e va versata contestualmente alla compilazione del modulo di iscrizione. La tessera vale fino al 31 dicembre dell'anno in corso."),
     ("Devo essere un artista per partecipare?",
      "No. Symphony Factory accoglie artisti, creativi e anche persone curiose che vogliono partecipare alla vita culturale dell'associazione o sostenerne i progetti."),
     ("Quando diventa effettiva l'iscrizione?",
-     "La domanda viene valutata dal Consiglio Direttivo, che comunica l'esito entro 60 giorni come previsto dallo statuto."),
+     "Subito: quando invii il modulo completo di allegati, l'iscrizione è approvata e ricevi via email la tessera digitale con il tuo codice."),
     ("Posso votare in assemblea?",
      "Sì: ogni socio ha diritto di voto in assemblea dopo tre mesi dall'iscrizione nel libro degli associati."),
 ]
@@ -563,7 +573,7 @@ def build():
         # copia i file statici (font, immagini, icone) e li adatta alla sottocartella
         if OUT.exists():
             shutil.rmtree(OUT)
-        shutil.copytree(ROOT.parent / "sito", OUT, ignore=shutil.ignore_patterns("*.html", ".htaccess", "vercel.json"))
+        shutil.copytree(ROOT.parent / "sito", OUT, ignore=shutil.ignore_patterns("*.html", "*.php", "_php", ".user.ini", ".htaccess", "vercel.json"))
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         (OUT / ".nojekyll").write_text("", encoding="utf-8")
         mf = OUT / "site.webmanifest"

@@ -1,0 +1,235 @@
+<section class="page-hero page-hero--plain" aria-labelledby="page-title">
+  <div class="container page-hero__grid"><div class="page-hero__text">
+    {{breadcrumb}}
+    <span class="label">Domanda di iscrizione</span>
+    <h1 id="page-title">Iscriviti e prendi la tessera.</h1>
+    <p class="lead">Compila il modulo, allega la prova del pagamento e un documento: la tessera digitale arriva subito. La quota è di 10 € e vale per l'anno in corso.</p>
+  </div></div>
+</section>
+
+<section class="section s-paper section--tight" aria-labelledby="page-title">
+  <div class="container enroll" data-enroll>
+
+    <aside class="enroll__side" aria-hidden="true">
+      <div class="tessera">
+        <svg class="logo tessera__logo" viewBox="0 0 1101 405"><use href="#logo"/></svg>
+        <span class="tessera__year">Tessera <span data-anno></span></span>
+        <p class="tessera__name" data-card-name>Nome Cognome</p>
+        <p class="tessera__code">SF-<span data-anno></span>-····</p>
+        <p class="tessera__valid">Valida fino al 31/12/<span data-anno></span></p>
+      </div>
+      <p class="form__note" data-card-note>Così sarà la tua tessera: personale, non cedibile, in PDF. Il codice viene assegnato all'invio.</p>
+    </aside>
+
+    <form class="form enroll__form" data-enroll-form action="invia.php" method="post" enctype="multipart/form-data" novalidate>
+      <noscript><p class="form__alert">Per compilare il modulo serve JavaScript. In alternativa scrivici a <a href="mailto:info@symphonyfactory.it">info@symphonyfactory.it</a>.</p></noscript>
+      <p class="form__alert" role="alert" data-alert tabindex="-1" hidden></p>
+
+      <div class="form-panel enroll__step" data-step="1">
+        <div class="enroll__head">
+          <span class="label">Passo 1 di 2</span>
+          <h2 class="h3" tabindex="-1">I tuoi dati</h2>
+          <p class="form__note">Questo modulo presenta al Consiglio Direttivo la tua richiesta di iscrizione, come previsto dallo <a href="/statuto/" target="_blank" rel="noopener">statuto<span class="sr-only"> (si apre in una nuova scheda)</span></a>. Tutti i campi sono obbligatori.</p>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="i-nome">Nome</label>
+            <input id="i-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-nome">
+            <p class="field__err" id="e-nome" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-cognome">Cognome</label>
+            <input id="i-cognome" name="cognome" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="e-cognome">
+            <p class="field__err" id="e-cognome" hidden></p>
+          </div>
+        </div>
+          <div class="field">
+            <label for="i-email">Email</label>
+            <input id="i-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required aria-describedby="h-email e-email">
+            <p class="field__hint" id="h-email">La tessera arriva qui.</p>
+            <p class="field__err" id="e-email" hidden></p>
+          </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="i-data_nascita">Data di nascita</label>
+            <input id="i-data_nascita" name="data_nascita" type="date" autocomplete="bday" min="1900-01-01" required aria-describedby="e-data_nascita">
+            <p class="field__err" id="e-data_nascita" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-luogo_nascita">Luogo di nascita</label>
+            <input id="i-luogo_nascita" name="luogo_nascita" type="text" maxlength="80" required aria-describedby="e-luogo_nascita">
+            <p class="field__err" id="e-luogo_nascita" hidden></p>
+          </div>
+        </div>
+          <div class="field">
+            <label for="i-codice_fiscale">Codice fiscale</label>
+            <input id="i-codice_fiscale" name="codice_fiscale" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" class="is-code" required aria-describedby="e-codice_fiscale">
+            <p class="field__err" id="e-codice_fiscale" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-indirizzo">Indirizzo di residenza</label>
+            <input id="i-indirizzo" name="indirizzo" type="text" autocomplete="street-address" maxlength="120" required aria-describedby="h-indirizzo e-indirizzo">
+            <p class="field__hint" id="h-indirizzo">Via e numero civico.</p>
+            <p class="field__err" id="e-indirizzo" hidden></p>
+          </div>
+        <div class="form__row form__row--cap">
+          <div class="field">
+            <label for="i-cap">CAP</label>
+            <input id="i-cap" name="cap" type="text" autocomplete="postal-code" maxlength="10" required aria-describedby="e-cap">
+            <p class="field__err" id="e-cap" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-comune">Comune</label>
+            <input id="i-comune" name="comune" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="e-comune">
+            <p class="field__err" id="e-comune" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-provincia">Prov.</label>
+            <input id="i-provincia" name="provincia" type="text" autocapitalize="characters" maxlength="2" required aria-describedby="h-provincia e-provincia">
+            <p class="field__hint" id="h-provincia">EE se estero.</p>
+            <p class="field__err" id="e-provincia" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="enroll__minor" data-minor hidden disabled>
+          <legend>Hai meno di 18 anni</legend>
+          <p class="form__note">Serve la conferma di un genitore o tutore, che riceverà una copia della tessera.</p>
+        <div class="form__row">
+          <div class="field">
+            <label for="i-genitore_nome">Genitore o tutore</label>
+            <input id="i-genitore_nome" name="genitore_nome" type="text" maxlength="120" required aria-describedby="h-genitore_nome e-genitore_nome">
+            <p class="field__hint" id="h-genitore_nome">Nome e cognome.</p>
+            <p class="field__err" id="e-genitore_nome" hidden></p>
+          </div>
+          <div class="field">
+            <label for="i-genitore_email">La sua email</label>
+            <input id="i-genitore_email" name="genitore_email" type="email" inputmode="email" maxlength="160" required aria-describedby="e-genitore_email">
+            <p class="field__err" id="e-genitore_email" hidden></p>
+          </div>
+        </div>
+        <div class="consent">
+          <p id="t-genitore_conferma">In qualità di genitore o tutore autorizzo l'iscrizione, confermo le dichiarazioni di questo modulo e do i consensi per conto del minore.</p>
+          <label class="tick"><input type="checkbox" name="genitore_conferma" value="si" required aria-describedby="t-genitore_conferma e-genitore_conferma"><span>Confermo</span></label>
+          <p class="field__err" id="e-genitore_conferma" hidden></p>
+        </div>
+        </fieldset>
+
+        <div class="enroll__group">
+          <h3>Dichiarazioni</h3>
+        <div class="consent">
+          <p id="t-iscrizione">Dichiaro di voler presentare domanda di iscrizione per l'anno in corso.</p>
+          <label class="tick"><input type="checkbox" name="iscrizione" value="si" required aria-describedby="t-iscrizione e-iscrizione"><span>Confermo</span></label>
+          <p class="field__err" id="e-iscrizione" hidden></p>
+        </div>
+        <div class="consent">
+          <p id="t-statuto">Dichiaro di aver preso visione dello <a href="/statuto/" target="_blank" rel="noopener">Statuto<span class="sr-only"> (si apre in una nuova scheda)</span></a>, di condividerne gli scopi e di volermi attenere alle deliberazioni degli organi sociali.</p>
+          <label class="tick"><input type="checkbox" name="statuto" value="si" required aria-describedby="t-statuto e-statuto"><span>Confermo</span></label>
+          <p class="field__err" id="e-statuto" hidden></p>
+        </div>
+        <div class="consent">
+          <p id="t-esonero">Dichiaro inoltre di esonerare l'Associazione SYMPHONY FACTORY da ogni responsabilità per tutti i danni, fisici e/o patrimoniali, che potranno derivare al sottoscritto/a dallo svolgimento delle attività organizzate dall'associazione nel caso non siano diretta conseguenza di dolo o colpa grave dell'Associazione stessa.</p>
+          <label class="tick"><input type="checkbox" name="esonero" value="si" required aria-describedby="t-esonero e-esonero"><span>Confermo</span></label>
+          <p class="field__err" id="e-esonero" hidden></p>
+        </div>
+        <div class="consent">
+          <p id="t-dati">Dichiaro di essere informato/a che i dati forniti possano essere utilizzati ai fini associativi atti a far pervenire informazioni più dettagliate riguardanti SYMPHONY FACTORY e le attività svolte, ai sensi del GDPR e successiva normativa di adeguamento.</p>
+          <label class="tick"><input type="checkbox" name="dati" value="si" required aria-describedby="t-dati e-dati"><span>Confermo</span></label>
+          <p class="field__err" id="e-dati" hidden></p>
+        </div>
+        <div class="consent">
+          <p id="t-veridicita">Dichiaro che tutti i dati da me forniti nella presente domanda d'ammissione corrispondono al vero e sottoscrivo e accetto quanto sopra riportato.</p>
+          <label class="tick"><input type="checkbox" name="veridicita" value="si" required aria-describedby="t-veridicita e-veridicita"><span>Confermo</span></label>
+          <p class="field__err" id="e-veridicita" hidden></p>
+        </div>
+        </div>
+
+        <button class="btn" type="button" data-next>Continua <svg class="i arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="form-panel enroll__step" data-step="2" hidden>
+        <div class="enroll__head">
+          <span class="label">Passo 2 di 2</span>
+          <h2 class="h3" tabindex="-1">Consensi e allegati</h2>
+        </div>
+
+        <div class="enroll__group">
+          <h3>Consenso informato GDPR</h3>
+          <p class="form__note">Le modalità del trattamento sono descritte nell'<a href="/privacy/#iscrizione" target="_blank" rel="noopener">informativa privacy<span class="sr-only"> (si apre in una nuova scheda)</span></a>.</p>
+        <div class="consent">
+          <p id="t-gdpr">Ai sensi e per gli effetti dell'art. 7 e ss. del Regolamento (UE) 2016/679, acconsento al trattamento dei dati personali secondo le modalità e nei limiti di cui all'informativa, ivi inclusi quelli considerati come categorie particolari di dati.</p>
+          <label class="tick"><input type="checkbox" name="gdpr" value="si" required aria-describedby="t-gdpr e-gdpr"><span>Acconsento</span></label>
+          <p class="field__err" id="e-gdpr" hidden></p>
+        </div>
+        <fieldset class="consent" aria-describedby="t-foto">
+          <legend>Foto e video</legend>
+          <p id="t-foto">Acconsento, ai sensi dell'art. 7 e ss. del Regolamento (UE) 2016/679, ad essere fotografato/a e/o video ripreso/a durante la partecipazione alle attività dell'associazione e all'acquisizione, utilizzo e pubblicazione della mia immagine, in foto, audio e video, per eventuali diffusioni, pubblicazioni ed esposizioni curate da SYMPHONY FACTORY o chi per essa, come indicato nell'informativa. Autorizzo questi utilizzi a titolo gratuito, rinunciando sin da ora a qualsiasi pretesa economica presente o futura.</p>
+          <div class="consent__choice">
+            <label class="tick"><input type="radio" name="foto" value="si" required aria-describedby="e-foto"><span>Acconsento</span></label>
+            <label class="tick"><input type="radio" name="foto" value="no" aria-describedby="e-foto"><span>Non acconsento</span></label>
+          </div>
+          <p class="field__err" id="e-foto" hidden></p>
+        </fieldset>
+        </div>
+
+        <div class="enroll__group">
+          <h3>Quota associativa</h3>
+          <p class="form__note">Versa 10 € con bonifico e allega la prova del pagamento: senza, la domanda non è ammissibile.</p>
+          <div class="copylist">
+            <div class="copybox">
+              <div><span class="copybox__label">IBAN</span><span class="copybox__value">IT37 C084 7236 7600 0000 0121 991</span></div>
+              <button class="copy-btn" type="button" data-copy="IT37C0847236760000000121991"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copia<span class="sr-only"> l'IBAN</span></button>
+            </div>
+            <div class="copybox">
+              <div><span class="copybox__label">Causale</span><span class="copybox__value" data-causale>Quota associativa, nome e cognome</span></div>
+              <button class="copy-btn" type="button" data-copy="Quota associativa" data-causale-copy><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copia<span class="sr-only"> la causale</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="enroll__group">
+          <h3>Allegati</h3>
+        <div class="field">
+          <span class="field__title" id="l-pagamento">Prova del pagamento</span>
+          <label class="upload">
+            <input type="file" name="pagamento" accept="application/pdf,image/jpeg,image/png,image/webp" required aria-labelledby="l-pagamento" aria-describedby="h-pagamento e-pagamento">
+            <svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>
+            <span class="upload__name" data-file-name>Scegli un file</span>
+          </label>
+          <p class="field__hint" id="h-pagamento">PDF o immagine, massimo 10 MB.</p>
+          <p class="field__err" id="e-pagamento" hidden></p>
+        </div>
+        <div class="field">
+          <span class="field__title" id="l-documento">Copia della carta di identità</span>
+          <label class="upload">
+            <input type="file" name="documento" accept="application/pdf,image/jpeg,image/png,image/webp" required aria-labelledby="l-documento" aria-describedby="h-documento e-documento">
+            <svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>
+            <span class="upload__name" data-file-name>Scegli un file</span>
+          </label>
+          <p class="field__hint" id="h-documento">PDF o immagine, massimo 10 MB.</p>
+          <p class="field__err" id="e-documento" hidden></p>
+        </div>
+        </div>
+
+        <div class="sr-only" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="btn-row">
+          <button class="btn" type="submit" data-submit>Invia e ricevi la tessera</button>
+          <button class="btn btn--ghost" type="button" data-back>Indietro</button>
+        </div>
+        <p class="form__note" role="status" data-wait hidden>Stiamo registrando l'iscrizione e caricando gli allegati. Può volerci un minuto: non chiudere la pagina.</p>
+      </div>
+    </form>
+
+    <div class="form-panel enroll__done" data-done hidden>
+      <span class="label">Iscrizione approvata</span>
+      <h2 class="h2" tabindex="-1">Ti diamo il benvenuto!</h2>
+      <p class="lead">Il tuo codice socio è <strong data-done-code></strong>.</p>
+      <p data-done-mail></p>
+      <div class="btn-row">
+        <a class="btn" data-done-pdf><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Scarica la tessera</a>
+        <a class="btn btn--ghost" href="/attivita/">Scopri le attività</a>
+      </div>
+    </div>
+  </div>
+</section>

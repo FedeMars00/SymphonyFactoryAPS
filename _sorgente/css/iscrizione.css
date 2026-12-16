@@ -1,0 +1,70 @@
+/* ---------- Modulo di iscrizione ---------- */
+.enroll { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.enroll__side { position: sticky; top: calc(var(--header-h) + 32px); display: grid; gap: 18px; }
+.enroll__form, .enroll__done { grid-column: 2; min-width: 0; }
+.enroll .form-panel { background: var(--board); }
+.enroll__step, .enroll__done { display: grid; gap: 22px; }
+.enroll__step[hidden], .enroll__done[hidden], .enroll__minor[hidden] { display: none; }
+.enroll__head { display: grid; gap: 12px; }
+.enroll [tabindex="-1"]:focus { outline: none; }
+.enroll__group { display: grid; gap: 16px; padding-top: 26px; border-top: 1px solid var(--line); }
+.enroll__group h3 { font-size: 1.3rem; letter-spacing: -.02em; }
+.enroll p { margin: 0; }
+.enroll__step > .btn { justify-self: start; }
+.enroll fieldset { border: 0; margin: 0; min-width: 0; }
+.enroll__minor { display: grid; gap: 18px; padding: 24px; border-radius: var(--radius-s); background: var(--sky); }
+.enroll__minor legend { float: left; font-family: var(--f-alt); font-weight: 700; font-size: 1.2rem; }
+.enroll__minor .form__note, .enroll__minor .field__hint { color: var(--wine); }
+.form__row--cap { grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 2fr); }
+.field { align-content: start; }
+.field .is-code, .field input[name="provincia"] { text-transform: uppercase; }
+.field input[type="date"] { min-width: 0; }
+.field__title { font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.field__hint { font-size: .78rem; color: var(--wine-soft); }
+.field__err { font-size: .82rem; font-weight: 500; color: #a32a17; }
+.enroll__minor .field__err { color: #8a1f0f; }
+.field input[aria-invalid="true"], .upload:has([aria-invalid="true"]) { border-color: #a32a17; }
+.form__alert { padding: 16px 20px; border-radius: var(--radius-s); background: var(--wine); color: var(--cream); font-weight: 500; }
+.form__alert a { color: inherit; }
+
+.consent { display: grid; gap: 12px; padding: 18px 20px; border-radius: var(--radius-s); background: var(--board); border: 1px solid var(--line); font-size: .9rem; line-height: 1.6; }
+.enroll fieldset.consent { padding: 18px 20px; border: 1px solid var(--line); }
+.consent legend { float: left; font-weight: 500; }
+.consent__choice { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.tick { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; justify-self: start; font-weight: 500; cursor: pointer; }
+.tick input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--wine); border-radius: 7px; background: var(--cream); cursor: pointer; display: grid; place-content: center; }
+.tick input[type="radio"] { border-radius: 50%; }
+.tick input::before { content: ""; width: 12px; height: 7px; border: solid var(--cream); border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; opacity: 0; }
+.tick input[type="radio"]::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--cream); translate: none; }
+.tick input:checked { background: var(--wine); }
+.tick input:checked::before { opacity: 1; }
+.tick input:focus-visible, .upload:focus-within { outline: 3px solid var(--wine); outline-offset: 3px; }
+.tick input[aria-invalid="true"] { border-color: #a32a17; border-width: 2.5px; }
+
+.upload { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px; border-radius: var(--radius-s); border: 1.5px dashed var(--wine-soft); background: var(--board); cursor: pointer; transition: background-color .2s; }
+.upload:hover { background: var(--paper); }
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+.upload .i { width: 26px; height: 26px; }
+.field .upload { font-size: .92rem; letter-spacing: 0; text-transform: none; }
+.upload__name { font-weight: 500; overflow-wrap: anywhere; }
+.upload.has-file { border-style: solid; border-color: var(--wine); background: var(--sky); }
+
+/* anteprima della tessera: stesse proporzioni e colori del PDF */
+.tessera { position: relative; container-type: inline-size; aspect-ratio: 85.6 / 54; border-radius: 16px; overflow: hidden; color: var(--cream); box-shadow: var(--shadow-photo); rotate: -2deg;
+  background: repeating-radial-gradient(circle at 93% 46%, var(--wine) 0 3cqw, #48222b 3cqw 3.6cqw); }
+.tessera > * { position: absolute; left: 7%; margin: 0; line-height: 1.1; }
+.tessera__logo { top: 11%; width: 35%; }
+.tessera .tessera__year { top: 12%; left: auto; right: 7%; font-size: 2.9cqw; font-weight: 500; text-transform: uppercase; color: var(--sand); }
+.enroll .tessera__name { bottom: 38%; right: 7%; font-family: var(--f-alt); font-weight: 800; font-size: 6.6cqw; overflow-wrap: anywhere; }
+.tessera__code { top: 66%; font-size: 4.1cqw; font-weight: 500; color: var(--sky); }
+.tessera__valid { bottom: 9%; font-size: 2.6cqw; font-weight: 500; color: var(--sand); }
+
+@media (max-width: 960px) {
+  .enroll { grid-template-columns: minmax(0, 1fr); }
+  .enroll__side { position: static; max-width: 420px; }
+  .enroll__form, .enroll__done { grid-column: 1; }
+}
+@media (max-width: 560px) {
+  .form__row--cap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .form__row--cap .field:nth-child(2) { grid-column: 1 / -1; order: -1; }
+}
