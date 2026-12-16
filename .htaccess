@@ -11,6 +11,9 @@ ErrorDocument 404 /404.html
   # File nascosti (.git, .gitignore, .htaccess) mai accessibili dal web
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
+  # Codice e font del modulo di iscrizione: li usa solo invia.php
+  RewriteRule ^iscrizione/_php/ - [F,L]
+
   # HTTPS + www: solo sul dominio definitivo, cosi' il sito funziona anche sul dominio temporaneo
   RewriteCond %{HTTP_HOST} ^symphonyfactory\.it$ [NC]
   RewriteRule ^ https://www.symphonyfactory.it%{REQUEST_URI} [L,R=301]
@@ -22,6 +25,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^home-page/?$ / [L,R=301]
   RewriteRule ^lassociazione/?$ /associazione/ [L,R=301]
   RewriteRule ^lo-statuto/?$ /statuto/ [L,R=301]
+  RewriteRule ^informativa-privacy/?$ /privacy/\#iscrizione [L,R=301,NE]
 
   # /index.html -> / (evita contenuti duplicati)
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
